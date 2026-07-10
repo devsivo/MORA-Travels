@@ -3,36 +3,64 @@
 </head>
 <body>
     
-
-<div class="sec">
+<div id="home">
+<div id="nav">
 <ul>
-    <li class="nav" id="home" onclick="showSec2()"><a href="#sec2">Home</a></li>
-    <li class="nav" ><a href="#sec2">About</a></li>
-    <li class="nav" ><a href="#sec1">Contact</a></li>
+    <li class="nav" id="home-but" ><a href="#home">Home</a></li>
+    <li class="nav" ><a href="#about">About</a></li>
+    <li class="nav" ><a href="#contact">Contact</a></li>
 </ul>
+</div>
 
-    <h1 id="head">
+    <h1 id="head" onclick="showwindow()">
         MORA TRAVELS
     </h1>
     <br>
-    <p>"They say we are the best travel agency in the world."</p>
+    <p>"They say we are the best travel agency 
+        in the world."</p>
 </div>
-<div id="sec2">
+<div id="window">
  <h1>Hello, World!</h1>
+ <img src="1.jpg" alt="1">
+ <img src="2.jpg" alt="2">
+ <img src="3.jpg" alt="1">
+ <img src="4.jpg" alt="2">
  <button onclick="hide()">X</button>
 </div>
+<div id="about">
+    <h1>About Us</h1>
+    <p>We are a travel agency that specializes in providing unique and memorable travel experiences to our clients. Our team of experienced travel experts is dedicated to helping you plan the perfect trip, whether it's a relaxing beach vacation, an adventurous trek through the mountains, or a cultural tour of a new city.</p>
+</div>
+<div id="contact">
+    <h1>Contact Us</h1>
+    <p>Have questions or want to book a trip? Get in touch with us!</p><br >
+    <form>
+        <label for="name" class="tag">Name   </label>
+        <input type="text" id="name" name="name" class="form-input"><br>
+        <label for="email" class="tag">Email   </label>
+        <input type="email" id="email" name="email" class="form-input"><br>
+        <label for="message" class="tag">Message</label>  
+        <textarea id="message" name="message" class="form-input"></textarea><br>
+        <input type="submit" value="Submit" onclick="validateForm()"><br>
+    </form>
+<div id="footer">
+    <p>© 2026 DEV Sivo. All rights reserved.</p></div>  </div>
 <style>
+    html{
+        scroll-behavior: smooth;
+    }
     body{
         height: 100%;
         width: auto;
         border-radius: 5px;
+        scroll-behavior: smooth;
     }
     *{
         margin: 0;
         padding: 0;
         
     }
-    #sec2{
+    #window{
     display: none;
     position: absolute;
     align-items: center;
@@ -40,23 +68,48 @@
     left: 40%;
     background-color: 30%;
     border-radius: 5px;
-    background-color: #c94545;
-    width: 300px;
+    /*background: url('2.jpg');*/
+    
+
+    background-size: cover;
+   
+    width: 400px;
     height: 300px;
     box-shadow: 0px 0px 10px #000;
     transition: all 0.3s ease  ;
     }
-    button{
+    #window>img{
+        scroll-behavior: smooth;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    #window>img {
+  /* 4. Force every image to take up exactly the full width of the slider */
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Keeps images from stretching weirdly */
+  flex-shrink: 0;
+  /* 5. Tell the browser exactly where to snap the image */
+  scroll-snap-align: start;
+    }
+    #window>button{
         position: absolute;
         top: 0;
         right: 0;
-        background-color: #c94545;
+        background-color: rgba(247, 10, 10, 0.505);
         color: #f0f0f0;
         border: 2px solid #000;
         border-radius: 5px;
         font-size: 20px;
-        padding :15px;
+        padding :5px 15px;
         cursor: pointer;
+    }
+    #window>button:hover{
+        background-color: rgba(30, 247, 10, 0.8);
+        color: #000;
+        transition: all 0.3s ease;
+        border-color: #101a25;
     }
     #head{
         text-align: center;
@@ -71,27 +124,27 @@
         transition: all 1s ease;
         cursor: pointer;
     }
-    #sec2>h1{
+    #window>h1{
         text-align: center;
         padding-top: 100px;
         font-size: 50px;
         color: #f0f0f0;
         font-family: Arial, sans-serif;
     }
-    p{
+    #home>p{
         text-align: right;
         padding-right: 120px;
-        padding-top: 30px;
+        padding-top: 90px;
         font-size: 30px;
         color: #f0f0f0;
         font-family: Arial, sans-serif;
     }
-    .sec{
+    #home{
         background-image: url('3.jpg');
         background-size: 100%;
         background-repeat: no-repeat;
         width: 100%;
-        height: 800px;
+        height: 700px;
     }
     
     ul {
@@ -109,47 +162,181 @@
         color: #d3c5c5;
         cursor: pointer;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-        padding: 10px;
+
         margin: 0;
         transition: all 0.3s ease;
         font-weight: bold;
         border-radius: 5px;
         text-decoration: none;
     }
+    a{
+        padding: 15px 25px;
+    }
 
-    #home {
+    #home-but {
         font-weight: bold;
-        background-color: #651035;
+        background-color: #d22570;
         color: #e86e6e;
     }
     .nav:hover {
         color: #101a25;
-        box-shadow: 0px 0px 10px #9e6767;
+        box-shadow: 0px 0px 10px #b3c27a;
         background-color: #342d2d;
         
        
         
     }
-    
-    #home:hover {
+    #nav{
+        position: fixed;
+        top: 0;
+        right: 0;
+        padding: 10px;
+    }
+    #home-but:hover {
         color: #0d0c0c;
         background-color: #f10c73;
         box-shadow: 0px 0px 10px #000;
     }
 
-        
-        
+#about{
+    background: url('abt.jpg');
+    background-size: 100%;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 700px;
+}
+#about>h1{
 
+    text-align: center;
+    padding-top: 200px;
+    font-size: 150px;
+    color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+#about>p{
+    
+    text-align: center;
+    padding-top: 60px;
+    padding-bottom: 20px;
+    font-size: 30px;
+    color: #0c0c0c;
+    font-family: Arial, sans-serif;
+}     
+        
+#contact{
+    background: url('cont.jpg');
+    background-size: 100%;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 700px;
+}
+form{
+    margin-left: 500px;
+    text-align: center;
+    padding-top: 200px;
+    padding:20px;   
+    font-size: 30px;
+    color: #0c0c0c;
+    display: inline-block;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    border-radius: 5px;
+    border: 2px solid #e80b5c;
+    box-shadow: 0px 0px 10px #000;
+    backdrop-filter: blur(10px);
+    width: 500px;
+    
+}
+.tag{
+    width: 400px;
+    padding: 10px;
+    margin-bottom: 10px;
+    color: #f0f0f0;
+    
+}
+#contact>h1{
+    text-align: center;
+    padding-top: 70px;
+    font-size: 150px;
+    color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+#contact>p{
+    text-align: center;
+    padding-top: 30px;
+    font-size: 30px;
+    color: #eee6e6;
+    font-family: Arial, sans-serif;
+    
+}
+input[type="text"], input[type="email"], textarea {
+    width: 300px;
+    padding: 10px;
+    margin-bottom: 10px;
+   
+    border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle glass-like border */
+  background: rgba(255, 255, 255, 0.2);
+}
+input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+    outline: none;
+    
+    border-bottom: 2px solid #e80b5c;
+}
+textarea {
+    height: 100px;
+}
+input[type="submit"] {
+    background-color: #e80b5c;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    box-shadow: 0px 0px 5px #000;
+}
+input[type="submit"]:hover {
+    background-color: #c70a4b;
+    color: #212020;
+    transition: all 0.3s ease;
+}
+#footer{
+    
+    color: white;
+    text-align: right;
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    position: inline-block;
+    margin-bottom: 0;
+    padding: 10px;
+}
 </style>
 <script>
-    function showSec2() {
-        document.getElementById("sec2").style.display = "block";
-        document.getElementById("sec2").style.transition = "all 0.3s ease";
+    function showwindow() {
+        document.getElementById("window").style.display = "block";
+        document.getElementById("window").style.transition = "all 0.3s ease";
     }
 
     function hide() {
-        document.getElementById("sec2").style.display = "none";
-        document.getElementById("sec2").style.transition = "all 0.3s ease";
+        document.getElementById("window").style.display = "none";
+        document.getElementById("window").style.transition = "all 0.3s ease";
+    }
+    function validateForm() {
+        var name = document.getElementById("name").value;
+        var email = document.getElementById("email").value;
+        var message = document.getElementById("message").value;
+
+        if (name == "" || email == "" || message == "") {
+            alert("Please fill out all fields.");
+            return false;
+        }
+        else {
+            alert("Thank you " + name + " for your Feedback!");
+            return true;
+        }
     }
 </script>
 </body>
