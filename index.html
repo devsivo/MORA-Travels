@@ -1,50 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-    <title>My Website</title>
-    <link rel="stylesheet" href="style.css">
-   
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MORA Travels | Private Motorcoach Charters &amp; Scenic Overland Routes</title>
+  <meta name="description" content="MORA Travels operates private motorcoach charters and curated scenic overland journeys along coastal highways, alpine passes, and regional heritage corridors.">
+  <meta property="og:title" content="MORA Travels | Overland &amp; Private Charter">
+  <meta property="og:description" content="Private motorcoach charters and curated scenic routes across coastal highways, mountain passes, and regional heritage corridors.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-coach.jpg">
+  <meta name="theme-color" content="#0d1211">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mora-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-<script src='script.js''></script>
-<div id="home">
-<div id="nav">
-<ul>
-    <li class="nav" id="home-but" ><a href="#home">Home</a></li>
-    <li class="nav" ><a href="#about">About</a></li>
-    <li class="nav" ><a href="#contact">Contact</a></li>
-</ul>
-</div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <h1 id="head" onclick="showwindow()">
-        MORA TRAVELS
-    </h1>
-    <br>
-    <p>"They say we are the best travel agency 
-        in the world."</p>
-</div>
-<div id="window">
- <h1>Hello, World!</h1>
- 
- 
- <button onclick="hide()">X</button>
-</div>
-<div id="about">
-    <h1>About Us</h1>
-    <p>We are a travel agency that specializes in providing unique and memorable travel experiences to our clients. Our team of experienced travel experts is dedicated to helping you plan the perfect trip, whether it's a relaxing beach vacation, an adventurous trek through the mountains, or a cultural tour of a new city.</p>
-</div>
-<div id="contact">
-    <h1>Contact Us</h1>
-    <p>Have questions or want to book a trip? Get in touch with us!</p><br >
-    <form>
-        <label for="name" class="tag">Name   </label>
-        <input type="text" id="name" name="name" class="form-input"><br>
-        <label for="email" class="tag">Email   </label>
-        <input type="email" id="email" name="email" class="form-input"><br>
-        <label for="message" class="tag">Message</label>  
-        <textarea id="message" name="message" class="form-input"></textarea><br>
-        <input type="submit" value="Submit" onclick="validateForm()"><br>
-    </form>
-<div id="footer">
-    <p>© 2026 DEV Sivo. All rights reserved.</p></div>  </div>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="MORA Travels home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="currentColor" fill-opacity="0.08" />
+          <path d="M16 44V22L32 34L48 22V44" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="32" cy="17" r="3.5" class="brand-mark-dot" />
+        </svg>
+        <span class="brand-text">MORA TRAVELS</span>
+      </a>
 
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link is-active">Home</a></li>
+          <li><a href="#routes" class="nav-link">Routes</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#fleet" class="nav-link">Fleet</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
 
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme" title="Switch color theme">
+          <i class="ph ph-sun" aria-hidden="true" data-theme-icon="light"></i>
+          <i class="ph ph-moon" aria-hidden="true" data-theme-icon="dark"></i>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Plan a journey</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <i class="ph ph-list" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <div class="mobile-drawer-backdrop" data-close-drawer></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div class="mobile-drawer-head">
+        <span class="brand-text">MORA TRAVELS</span>
+        <button type="button" class="icon-btn" id="drawerClose" aria-label="Close navigation menu">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Mobile links">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link" data-drawer-link>Home</a></li>
+          <li><a href="#routes" class="mobile-nav-link" data-drawer-link>Routes</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-drawer-link>About</a></li>
+          <li><a href="#fleet" class="mobile-nav-link" data-drawer-link>Fleet</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-drawer-link>Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn btn-primary btn-full" data-drawer-link>Plan a journey</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">Overland &amp; Private Charter</p>
+          <h1 class="hero-title">Journeys shaped by the <em>open road</em>.</h1>
+          <p class="hero-subtext">
+            Private motorcoach charters and curated scenic routes across coastal highways, mountain passes, and regional heritage corridors.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              Plan a journey
+              <i class="ph ph-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#routes" class="btn btn-ghost">Explore routes</a>
+          </div>
+        </div>
+
+        <div class="hero-media" data-reveal="delay-1">
+          <figure class="media-frame hero-frame">
+            <img
+              src="assets/hero-coach.jpg"
+              alt="Matte silver MORA touring motorcoach cruising along a coastal cliffside highway overlooking teal ocean swells at dawn"
+              width="1800"
+              height="1013"
+              fetchpriority="high"
+            >
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="routes" class="routes section">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <h2 class="section-title">Signature corridors built for unhurried group travel.</h2>
+          <p class="section-lead">
+            Select a corridor to inspect mileage, coach class, and seasonal window, then carry your choice straight into an inquiry.
+          </p>
+        </div>
+
+        <div class="route-explorer" data-reveal="delay-1">
+          <div class="route-tabs" role="tablist" aria-label="Curated overland routes">
+            <button type="button" class="route-tab is-active" role="tab" aria-selected="true" aria-controls="routePanel" id="tab-coast" data-route="coast">
+              <span class="route-tab-name">Pacific Coastline</span>
+              <span class="route-tab-meta mono">384 km / 2 days</span>
+            </button>
+            <button type="button" class="route-tab" role="tab" aria-selected="false" aria-controls="routePanel" id="tab-timber" data-route="timber">
+              <span class="route-tab-name">Cascade Timberline</span>
+              <span class="route-tab-meta mono">296 km / Full day</span>
+            </button>
+            <button type="button" class="route-tab" role="tab" aria-selected="false" aria-controls="routePanel" id="tab-ridge" data-route="ridge">
+              <span class="route-tab-name">Alpine Ridge Pass</span>
+              <span class="route-tab-meta mono">512 km / 3 days</span>
+            </button>
+            <button type="button" class="route-tab" role="tab" aria-selected="false" aria-controls="routePanel" id="tab-valley" data-route="valley">
+              <span class="route-tab-name">Highland Valley Loop</span>
+              <span class="route-tab-meta mono">218 km / Full day</span>
+            </button>
+          </div>
+
+          <article class="route-panel" id="routePanel" role="tabpanel" aria-labelledby="tab-coast">
+            <div class="route-panel-media">
+              <img
+                id="routeImage"
+                src="assets/coastal-aerial.jpg"
+                alt="Aerial view of coastal highway dividing pine forest from clear turquoise shoreline"
+                width="1800"
+                height="1013"
+                loading="lazy"
+              >
+            </div>
+            <div class="route-panel-body">
+              <h3 class="route-panel-title" id="routeTitle">Pacific Coastline</h3>
+              <p class="route-panel-desc" id="routeDesc">
+                Cliffside viewpoints, cedar rain forests, and small harbor towns linked along Highway 101 with scheduled stops for photography and coastal dining.
+              </p>
+
+              <dl class="route-specs">
+                <div class="spec-item">
+                  <dt>Distance</dt>
+                  <dd class="mono" id="routeDistance">384 km</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Recommended coach</dt>
+                  <dd id="routeCoach">Grand Touring 44</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Peak season</dt>
+                  <dd class="mono" id="routeSeason">May - Oct</dd>
+                </div>
+              </dl>
+
+              <div class="route-panel-footer">
+                <button type="button" class="btn btn-primary" id="selectRouteBtn" data-selected-route="Pacific Coastline">
+                  Plan a journey
+                  <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about section">
+      <div class="container">
+        <div class="about-canvas" data-reveal>
+          <img
+            class="about-bg"
+            src="assets/forest-highway.jpg"
+            alt="Wet two-lane forest highway receding into morning mist beneath tall evergreens"
+            width="1800"
+            height="1200"
+            loading="lazy"
+          >
+          <div class="about-scrim" aria-hidden="true"></div>
+          <div class="about-content">
+            <h2 class="about-title">About MORA Travels</h2>
+            <p class="about-copy">
+              We are a travel agency and private charter operator dedicated to memorable overland experiences. From quiet coastal escapes and mountain passes to curated cultural tours, our dispatchers and touring captains handle every mile with precision.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-metrics" data-reveal="delay-1">
+          <div class="metric-block">
+            <span class="metric-value mono">14</span>
+            <span class="metric-label">Mapped regional corridors across coast, forest, and high pass terrain</span>
+          </div>
+          <div class="metric-block">
+            <span class="metric-value mono">44 seats</span>
+            <span class="metric-label">Maximum cabin capacity per coach, preserving wide legroom and aisle flow</span>
+          </div>
+          <div class="metric-block">
+            <span class="metric-value mono">15 min</span>
+            <span class="metric-label">Average charter dispatch confirmation from our regional operations desk</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fleet" class="fleet section">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <h2 class="section-title">Designed around cabin quiet and route reliability.</h2>
+          <p class="section-lead">
+            Every vehicle is maintained on an aviation-grade inspection schedule and outfitted for long-range daylight viewing.
+          </p>
+        </div>
+
+        <div class="bento-grid" data-reveal="delay-1">
+          <article class="bento-cell bento-wide bento-media">
+            <div class="bento-img-wrap">
+              <img
+                src="assets/fleet-cabin.jpg"
+                alt="Luxury motorcoach interior with charcoal leather reclining seats and panoramic mountain views"
+                width="1600"
+                height="900"
+                loading="lazy"
+              >
+            </div>
+            <div class="bento-body">
+              <h3 class="bento-title">Grand Touring Coach</h3>
+              <p class="bento-text">
+                44-passenger panoramic cabin featuring reclining leather seating, dual-zone climate control, onboard Wi-Fi, and acoustic glazing.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-cell bento-surface">
+            <div class="bento-icon">
+              <i class="ph ph-compass" aria-hidden="true"></i>
+            </div>
+            <div class="bento-body">
+              <h3 class="bento-title">Precision Dispatch</h3>
+              <p class="bento-text">
+                Real-time GPS telemetry, flight-synced airport arrivals, and proactive weather rerouting managed by a single point of contact.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-cell bento-accent">
+            <div class="bento-icon">
+              <i class="ph ph-suitcase-rolling" aria-hidden="true"></i>
+            </div>
+            <div class="bento-body">
+              <h3 class="bento-title">Door-to-Trail Logistics</h3>
+              <p class="bento-text">
+                Dedicated underfloor gear bays, park permit handling, and coordinated hotel curb loading from pickup to final drop-off.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-cell bento-wide bento-media">
+            <div class="bento-img-wrap">
+              <img
+                src="assets/golden-coach.jpg"
+                alt="Touring coach traveling down a sunlit country highway at golden hour"
+                width="1200"
+                height="675"
+                loading="lazy"
+              >
+            </div>
+            <div class="bento-body">
+              <h3 class="bento-title">Executive Sprinter</h3>
+              <p class="bento-text">
+                14-passenger private salon tailored for leadership offsites, vineyard trails, and tight mountain switchbacks.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials section" aria-label="Traveler testimonials">
+      <div class="container">
+        <div class="quote-layout" data-reveal>
+          <blockquote class="featured-quote">
+            <p class="featured-quote-text">
+              &ldquo;Our 36-person architectural study tour ran along the Oregon coast for four days without a single missed connection. The cabin stayed whisper quiet even in coastal gusts.&rdquo;
+            </p>
+            <footer class="quote-attribution">
+              <span class="quote-author">Elena Marchetti</span>
+              <span class="quote-role">Operations Director, Northwind Architecture</span>
+            </footer>
+          </blockquote>
+
+          <div class="secondary-quotes">
+            <blockquote class="compact-quote">
+              <p class="compact-quote-text">
+                &ldquo;MORA adjusted our Cascade departure window by ninety minutes ahead of an early frost and still got the entire photography crew to the ridge before sunrise.&rdquo;
+              </p>
+              <footer class="quote-attribution">
+                <span class="quote-author">David K. Lindqvist</span>
+                <span class="quote-role">Field Producer, Alderbrook Media</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="compact-quote">
+              <p class="compact-quote-text">
+                &ldquo;Clear itinerary sheets, spotless coaches, and drivers who know every scenic pullout by heart.&rdquo;
+              </p>
+              <footer class="quote-attribution">
+                <span class="quote-author">Nadia Okafor</span>
+                <span class="quote-role">Retreat Coordinator, Solis Collective</span>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-aside" data-reveal>
+            <h2 class="section-title">Start your charter brief.</h2>
+            <p class="contact-intro">
+              Have questions or ready to reserve dates for a group tour? Send your route preferences and our dispatch team will reply with vehicle availability and a tailored itinerary.
+            </p>
+
+            <figure class="media-frame contact-frame">
+              <img
+                src="assets/coastal-aerial.jpg"
+                alt="Aerial perspective of coastal highway between evergreen woodland and ocean cove"
+                width="1800"
+                height="1013"
+                loading="lazy"
+              >
+            </figure>
+
+            <ul class="contact-details">
+              <li>
+                <i class="ph ph-envelope-simple" aria-hidden="true"></i>
+                <a href="mailto:concierge@moratravels.example">concierge@moratravels.example</a>
+              </li>
+              <li>
+                <i class="ph ph-phone" aria-hidden="true"></i>
+                <a href="tel:+15034821940" class="mono">+1 (503) 482-1940</a>
+              </li>
+              <li>
+                <i class="ph ph-map-pin" aria-hidden="true"></i>
+                <span>742 NW Flanders St, Portland, OR</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-form-wrap" data-reveal="delay-1">
+            <form id="inquiryForm" class="inquiry-form" novalidate>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="name" class="field-label">Full name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    class="field-input"
+                    autocomplete="name"
+                    placeholder="Clara Vance"
+                    required
+                    aria-describedby="name-error"
+                  >
+                  <p class="field-error" id="name-error" role="alert"></p>
+                </div>
+
+                <div class="field-group">
+                  <label for="email" class="field-label">Email address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="field-input"
+                    autocomplete="email"
+                    placeholder="clara@studio.com"
+                    required
+                    aria-describedby="email-error"
+                  >
+                  <p class="field-error" id="email-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="routeSelect" class="field-label">Preferred corridor</label>
+                  <select id="routeSelect" name="route" class="field-input">
+                    <option value="Pacific Coastline">Pacific Coastline</option>
+                    <option value="Cascade Timberline">Cascade Timberline</option>
+                    <option value="Alpine Ridge Pass">Alpine Ridge Pass</option>
+                    <option value="Highland Valley Loop">Highland Valley Loop</option>
+                    <option value="Custom Charter">Custom Charter</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="groupSize" class="field-label">Group size</label>
+                  <input
+                    type="number"
+                    id="groupSize"
+                    name="groupSize"
+                    class="field-input mono"
+                    min="2"
+                    max="180"
+                    value="24"
+                    aria-describedby="groupSize-hint"
+                  >
+                  <p class="field-hint" id="groupSize-hint">2 to 44 passengers per single coach</p>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="message" class="field-label">Trip notes &amp; preferred dates</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="field-input field-textarea"
+                  rows="4"
+                  placeholder="Share target travel dates, pickup city, and any scenic stops."
+                  required
+                  aria-describedby="message-error"
+                ></textarea>
+                <p class="field-error" id="message-error" role="alert"></p>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                  <span class="btn-label">Send charter inquiry</span>
+                  <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>
+                </button>
+              </div>
+            </form>
+
+            <div class="inquiry-confirmation" id="inquiryConfirmation" hidden role="status" aria-live="polite">
+              <div class="confirmation-icon">
+                <i class="ph ph-check-circle" aria-hidden="true"></i>
+              </div>
+              <h3 class="confirmation-title">Inquiry received</h3>
+              <p class="confirmation-body" id="confirmationSummary"></p>
+              <dl class="confirmation-meta" id="confirmationMeta"></dl>
+              <button type="button" class="btn btn-ghost" id="resetInquiryBtn">Submit another inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">MORA TRAVELS</span>
+        <p class="footer-note">Private motorcoach charters and curated overland corridors.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#routes">Routes</a>
+        <a href="#about">About</a>
+        <a href="#fleet">Fleet</a>
+        <button type="button" class="footer-legal-btn" data-legal="privacy">Privacy Policy</button>
+        <button type="button" class="footer-legal-btn" data-legal="terms">Terms of Service</button>
+      </div>
+
+      <p class="footer-copy">&copy; 2026 DEV Sivo. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <dialog class="legal-dialog" id="legalDialog" aria-labelledby="legalDialogTitle">
+    <div class="legal-dialog-inner">
+      <div class="legal-dialog-head">
+        <h2 id="legalDialogTitle">Legal Notice</h2>
+        <button type="button" class="icon-btn" id="legalDialogClose" aria-label="Close dialog">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="legal-dialog-body" id="legalDialogBody"></div>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
 </body>
+</html>
