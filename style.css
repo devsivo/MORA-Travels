@@ -687,6 +687,7 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 1.5rem;
   transition: transform 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
 }
 
@@ -697,6 +698,7 @@ a {
 
 .bento-media {
   background: var(--bg-elevated);
+  gap: 0;
 }
 
 .bento-img-wrap {
@@ -725,6 +727,10 @@ a {
   padding: clamp(1.5rem, 3vw, 2rem);
 }
 
+.bento-accent .bento-icon {
+  background: var(--bg-elevated);
+}
+
 .bento-media .bento-body {
   padding: clamp(1.35rem, 2.5vw, 1.75rem);
 }
@@ -739,7 +745,34 @@ a {
   background: var(--bg-subtle);
   color: var(--accent);
   font-size: 1.35rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.bento-specs {
+  list-style: none;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.bento-specs li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.bento-spec-label {
+  color: var(--text-muted);
+}
+
+.bento-spec-value {
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
 }
 
 .bento-title {
@@ -767,8 +800,8 @@ a {
 .featured-quote {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
+  justify-content: center;
+  gap: 1.75rem;
 }
 
 .featured-quote-text {
@@ -1124,6 +1157,11 @@ a {
 
   .bento-wide {
     grid-column: span 2;
+  }
+
+  .bento-img-wrap img {
+    aspect-ratio: auto;
+    height: 300px;
   }
 
   .quote-layout {

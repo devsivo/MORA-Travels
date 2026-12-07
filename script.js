@@ -5,40 +5,40 @@
 
   const ROUTES = {
     coast: {
-      title: "Pacific Coastline",
-      desc: "Cliffside viewpoints, cedar rain forests, and small harbor towns linked along Highway 101 with scheduled stops for photography and coastal dining.",
-      distance: "384 km",
+      title: "Southern Coastline",
+      desc: "Palm-lined headlands, Galle Fort ramparts, and quiet Indian Ocean bays linked along the A2 coastal road with scheduled stops in Weligama and Tangalle.",
+      distance: "210 km",
       coach: "Grand Touring 44",
-      season: "May - Oct",
+      season: "Nov - Apr",
       image: "assets/coastal-aerial.jpg",
-      alt: "Aerial view of coastal highway dividing pine forest from clear turquoise shoreline",
+      alt: "Aerial view of coastal highway dividing lush forest from clear turquoise Indian Ocean shoreline",
     },
     timber: {
-      title: "Cascade Timberline",
-      desc: "A mist-draped climb through old-growth fir corridors, volcanic lakes, and timberline lodges with quiet panoramic cabin seating.",
-      distance: "296 km",
+      title: "Hill Country Mist",
+      desc: "A misty climb past tea estates, eucalyptus ridges, and Ramboda Falls from Kandy through Nuwara Eliya to the Nine Arch valley in Ella.",
+      distance: "245 km",
       coach: "Grand Touring 44",
-      season: "Jun - Nov",
+      season: "Jan - May",
       image: "assets/forest-highway.jpg",
-      alt: "Wet two-lane forest highway receding into morning mist beneath tall evergreens",
+      alt: "Wet two-lane highland forest highway receding into morning mist",
     },
     ridge: {
-      title: "Alpine Ridge Pass",
-      desc: "Multi-day high-elevation crossing built for architecture tours, alpine retreats, and sunrise ridge lookouts with full gear storage.",
-      distance: "512 km",
+      title: "Cultural Triangle Pass",
+      desc: "Multi-day heritage crossing linking Sigiriya rock fortress, ancient Polonnaruwa reservoirs, and highland passes with full underfloor luggage capacity.",
+      distance: "430 km",
       coach: "Grand Touring 44",
-      season: "Jul - Sep",
+      season: "May - Sep",
       image: "assets/fleet-cabin.jpg",
-      alt: "Panoramic motorcoach cabin overlooking jagged snow-dusted alpine peaks and pine slopes",
+      alt: "Panoramic motorcoach cabin overlooking misty mountain ridges and forests",
     },
     valley: {
-      title: "Highland Valley Loop",
-      desc: "Unhurried countryside transit connecting stone vineyards, farm-table stops, and heritage rail towns along rolling golden ridges.",
-      distance: "218 km",
+      title: "Haputale & Horton Loop",
+      desc: "Unhurried morning climbs connecting Lipton's Seat, mist-covered montane grasslands, and quiet hillside tea bungalows along winding estate roads.",
+      distance: "185 km",
       coach: "Executive Sprinter 14",
-      season: "Apr - Nov",
+      season: "Feb - Sep",
       image: "assets/golden-coach.jpg",
-      alt: "Touring coach traveling down a sunlit country highway at golden hour",
+      alt: "Touring coach traveling down a sunlit Sri Lankan countryside highway at golden hour",
     },
   };
 
@@ -320,7 +320,7 @@
         return;
       }
 
-      const routeVal = routeSelectInput ? routeSelectInput.value : "Pacific Coastline";
+      const routeVal = routeSelectInput ? routeSelectInput.value : "Southern Coastline";
       const groupInput = document.getElementById("groupSize");
       const groupVal = groupInput && groupInput.value ? groupInput.value : "24";
       const labelSpan = submitBtn ? submitBtn.querySelector(".btn-label") : null;
